@@ -1,87 +1,89 @@
-
 # Task Management System
 
-A Java-based Task Management System built to practice core Java, object-oriented programming, backend development, and software engineering best practices.
+A Java-based Task Management System built to practise Core Java, Collections Framework, Stream API, and backend development concepts.
 
-## Project Overview
+## Features
 
-This project aims to develop a task management application where users can create, organize, update, and track their tasks.
+### Task Management (CRUD)
+- Add tasks with input validation.
+- Retrieve all tasks.
+- Retrieve a task by ID using Optional.
+- Update existing tasks.
+- Delete tasks.
 
-The application will evolve from a console-based Java application into a RESTful backend service using Spring Boot.
+### Search and Filtering
+- Search tasks by title (case-insensitive).
+- Find a task by exact title using Optional.
+- Filter tasks by status.
+- Filter tasks by priority.
 
-## Technology Stack
+### Sorting
+- Sort tasks by title.
+- Sort tasks by priority (HIGH → MEDIUM → LOW).
 
+### Stream API Operations
+- Extract and sort task titles.
+- Find unique task priorities.
+- Count pending tasks.
+- Check whether high-priority tasks exist.
+- Check whether all tasks are completed.
+- Check whether no pending or high-priority tasks exist.
+- Group tasks by priority and status.
+- Count tasks by priority and status.
+
+### Validation
+- Reject null tasks.
+- Reject empty task titles.
+- Prevent duplicate task IDs.
+- Validate updated task details.
+- Handle invalid search and filter inputs.
+
+## Technologies Used
 - Java 22
 - Maven
 - Git and GitHub
-- MySQL (planned)
-- Spring Boot (planned)
-
-## Planned Features
-
-- Create tasks
-- View all tasks
-- Update tasks
-- Delete tasks
-- Assign task priorities
-- Track task status
-- Search and filter tasks
-- User authentication
+- Java Collections Framework
+- Java Stream API
+- Optional
 
 ## Project Structure
 
 ```text
-task-management-system/
-├── src/
-│   ├── main/
-│   │   └── java/
-│   │       └── com/
-│   │           └── taskmanager/
-│   └── test/
-├── .mvn/
-├── mvnw
-├── mvnw.cmd
-├── .gitignore
-└── pom.xml
+src/main/java/
+└── com/taskmanager/
+    ├── Main.java
+    ├── model/
+    │   └── Task.java
+    └── service/
+        └── TaskService.java
 ```
 
-## Current Progress
+## Running the Project
 
-- [x] Maven project setup
-- [x] Git initialization
-- [x] GitHub repository setup
-- [ ] Core Java implementation
-- [ ] Database integration
-- [ ] REST API development
-- [ ] Authentication and security
-- [ ] Testing and deployment
-
-## Getting Started
-
-Clone the repository:
+Run the tests:
 
 ```bash
-git clone https://github.com/rohankanode/task-management-system.git
+./mvnw clean test
 ```
 
-Navigate into the project:
-
-```bash
-cd task-management-system
-```
-
-Validate the project:
-
-```bash
-./mvnw validate
-```
-
-On Windows, use:
+On Windows PowerShell:
 
 ```powershell
-.\mvnw.cmd validate
+.\mvnw.cmd clean test
 ```
 
-## License
+Run `Main.java` from your IDE to execute the application.
 
-This project is currently for learning and educational purposes.
+## Current Development Status
+
+- [x] Initial project setup
+- [x] Task model
+- [x] CRUD operations
+- [x] Search and filtering
+- [x] Sorting
+- [x] Stream API operations
+- [x] Optional handling
+- [x] Basic validation
+- [ ] Unit testing
+- [ ] REST API development
+- [ ] Database integration
