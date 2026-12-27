@@ -220,4 +220,10 @@ public class TaskService {
                 .findFirst();
     }
 
+
+    public boolean hasTasks() {
+        return !tasks.isEmpty();
+    }
+
+
 }
