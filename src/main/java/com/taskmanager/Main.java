@@ -1,3 +1,4 @@
+
 package com.taskmanager;
 
 import com.taskmanager.model.Task;
@@ -6,19 +7,13 @@ import com.taskmanager.service.TaskService;
 import java.util.List;
 import java.util.Optional;
 
-import java.util.*;
-
 public class Main {
 
     public static void main(String[] args) {
+
         TaskService taskService = new TaskService();
 
-//        try {
-//            taskService.addTask(null);
-//        } catch (IllegalArgumentException e) {
-//            System.out.println("Error: " + e.getMessage());
-//        }
-
+        // Create sample tasks
         Task task1 = new Task(
                 101, "Learn Java", "Understand Java Collections", "HIGH", "PENDING"
         );
@@ -27,72 +22,63 @@ public class Main {
                 102, "Practice SQL", "Learn SQL queries", "MEDIUM", "IN_PROGRESS"
         );
 
+        // Add tasks
         taskService.addTask(task1);
         taskService.addTask(task2);
 
-//        try {
-//            Task duplicateTask = new Task(
-//                    101, "Java Spring", "Learn Spring Boot", "HIGH", "PENDING"
-//            );
-//
-//            taskService.addTask(duplicateTask);
-//
-//        } catch (IllegalArgumentException e) {
-//            System.out.println("Error: " + e.getMessage());
-//        }
-
         // Retrieve all tasks
+        System.out.println("\nAll Tasks:");
+
         List<Task> allTasks = taskService.getAllTasks();
 
-        for (Task task : allTasks) {
+        for (Task currentTask : allTasks) {
             System.out.println(
-                    task.getId() + " | " +
-                            task.getTitle() + " | " +
-                            task.getPriority() + " | " +
-                            task.getStatus()
+                    currentTask.getId() + " | " +
+                            currentTask.getTitle() + " | " +
+                            currentTask.getPriority() + " | " +
+                            currentTask.getStatus()
             );
         }
 
         // Retrieve task by ID
-        Optional<Task> task = taskService.getTaskById(101);
+        System.out.println("\nFind Task By ID:");
 
-        task.ifPresentOrElse(
-                t -> System.out.println("Found: " + t.getTitle()),
+        Optional<Task> taskById = taskService.getTaskById(101);
+
+        taskById.ifPresentOrElse(
+                currentTask -> System.out.println("Found: " + currentTask.getTitle()),
                 () -> System.out.println("Task not found")
         );
 
         // Filter tasks by status
+        System.out.println("\nPending Tasks:");
+
         List<Task> pendingTasks = taskService.getTasksByStatus("PENDING");
 
-        System.out.println("Pending Tasks:");
-
-        for (Task tasks : pendingTasks) {
-            System.out.println(tasks.getId() + " | " + tasks.getTitle());
-        }
-
-        // Filter tasks by priority
-        List<Task> highPriorityTasks = taskService.getTasksByPriority("HIGH");
-
-        System.out.println("High Priority Tasks:");
-
-        for (Task tasks : highPriorityTasks) {
-            System.out.println(tasks.getId() + " | " + tasks.getTitle());
-        }
-
-        List<Task> searchResults = taskService.searchTasksByTitle("java");
-
-        System.out.println("Search Results:");
-
-        for (Task matchingTask : searchResults) {
+        for (Task currentTask : pendingTasks) {
             System.out.println(
-                    matchingTask.getId() + " | " + matchingTask.getTitle()
+                    currentTask.getId() + " | " + currentTask.getTitle()
             );
         }
 
-        Optional<Task> result = taskService.findTaskByTitle("Python");
+        // Search tasks by title keyword
+        System.out.println("\nSearch Results:");
+
+        List<Task> searchResults = taskService.searchTasksByTitle("java");
+
+        for (Task currentTask : searchResults) {
+            System.out.println(
+                    currentTask.getId() + " | " + currentTask.getTitle()
+            );
+        }
+
+        // Find task by exact title
+        System.out.println("\nFind Task By Exact Title:");
+
+        Optional<Task> result = taskService.findTaskByTitle("Practice SQL");
 
         result.ifPresentOrElse(
-                matchingTask -> System.out.println(matchingTask.getTitle()),
+                currentTask -> System.out.println(currentTask.getTitle()),
                 () -> System.out.println("Task not found")
         );
     }
